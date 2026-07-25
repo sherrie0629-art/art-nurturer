@@ -72,6 +72,7 @@ const Settings = lazyWithReload(() => import("./pages/Settings.tsx"));
 const Notifications = lazyWithReload(() => import("./pages/Notifications.tsx"));
 const Welcome = lazyWithReload(() => import("./pages/Welcome.tsx"));
 const Contact = lazyWithReload(() => import("./pages/Contact.tsx"));
+const OAuthConsent = lazyWithReload(() => import("./pages/OAuthConsent.tsx"));
 const PrivacyPolicy = lazyWithReload(() => import("./pages/PrivacyPolicy.tsx"));
 const TermsOfService = lazyWithReload(() => import("./pages/TermsOfService.tsx"));
 
@@ -118,6 +119,7 @@ const App = () => (
                   <Route path="/settings" element={<Settings />} />
                   <Route path="/notifications" element={<Notifications />} />
                   <Route path="/welcome" element={<Welcome />} />
+                  <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/privacy" element={<PrivacyPolicy />} />
                   <Route path="/terms" element={<TermsOfService />} />

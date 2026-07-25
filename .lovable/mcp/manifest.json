@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://ulpnxankxkxpqnjahkri.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "island-ai-mcp",
+      "version": "0.1.0",
+      "title": "心灵密语 Island AI"
+    },
+    "tools": [
+      {
+        "name": "list_agent_bonds",
+        "title": "查看角色羁绊",
+        "description": "List the signed-in user's bond level, total turns and unlocked easter eggs for every AI character.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_assessment_results",
+        "title": "查看测评结果",
+        "description": "List the signed-in user's psychology / destiny assessment results (MBTI, enneagram, zodiac, emotion, etc.).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "assessment_type": {
+              "type": "string",
+              "description": "Optional filter, e.g. mbti, enneagram, zodiac, emotion."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max rows to return, default 10."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_soul_fragments",
+        "title": "查看灵魂碎片",
+        "description": "List the signed-in user's collected soul fragments (name, description, source agent).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Max rows to return, default 20."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_conversations",
+        "title": "查看对话列表",
+        "description": "List the signed-in user's chat conversations with AI characters, newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string",
+              "description": "Optional character id filter."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max rows to return, default 20."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_conversation_messages",
+        "title": "读取对话消息",
+        "description": "Read the messages of one of the signed-in user's conversations. Use list_conversations first to get an id.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "conversation_id": {
+              "type": "string",
+              "description": "Conversation id from list_conversations."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max messages to return, default 50."
+            }
+          },
+          "required": [
+            "conversation_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_latest_fortune_stick",
+        "title": "查看最近求签",
+        "description": "Get the signed-in user's most recent daily fortune stick draw with its poem and interpretation.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

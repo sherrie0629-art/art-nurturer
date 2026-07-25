@@ -53,7 +53,7 @@ const Auth = () => {
       } else {
         const { error } = await supabase.auth.signUp({
           email, password,
-          options: { data: { display_name: displayName || t("profile.traveler") }, emailRedirectTo: window.location.origin },
+          options: { data: { display_name: displayName || t("profile.traveler") }, emailRedirectTo: window.location.origin + redirectTo },
         });
         if (error) throw error;
         toast.success(t("auth.accountCreated"));
