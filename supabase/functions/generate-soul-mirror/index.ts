@@ -403,7 +403,7 @@ serve(async (req) => {
           agentId: agent.id,
           displayName: agent.displayName,
           emoji: agent.emoji,
-          portrait: portrait.slice(0, 280),
+          portrait,
           signature: signature.slice(0, 60),
           keywords: keywords.slice(0, 3),
           tier: bond.total_turns === 0 ? "unmet" : bond.total_turns < 6 ? "glimpse" : "known",

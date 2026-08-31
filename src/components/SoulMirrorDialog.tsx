@@ -533,12 +533,12 @@ async function drawSingleAgentCard(
   roundRect(ctx, cardX, cardY, cardW, cardH, 32);
   ctx.stroke();
 
-  // Image area (top ~46%)
+  // Keep the scene prominent while reserving enough room for a complete reflection.
   const imgPad = 40;
   const imgX = cardX + imgPad;
   const imgY = cardY + imgPad;
   const imgW = cardW - imgPad * 2;
-  const imgH = Math.floor(cardH * 0.46);
+  const imgH = Math.floor(cardH * 0.34);
 
   // Image clip
   ctx.save();
@@ -600,19 +600,23 @@ async function drawSingleAgentCard(
   ctx.stroke();
   cy += 32;
 
-  // Body
-  ctx.font = "30px 'Inter', sans-serif";
+  // Body — fit the complete reflection instead of cutting the final sentence.
   ctx.fillStyle = "rgba(255,255,255,0.9)";
-  const lineH = 42;
   const reserveBottom = 90; // for chips
   const maxBodyH = (cardY + cardH - imgPad) - cy - reserveBottom;
-  const maxLines = Math.max(2, Math.floor(maxBodyH / lineH));
-  const bodyLines = wrapText(ctx, p.portrait, cardW - imgPad * 2);
-  const shown = bodyLines.slice(0, maxLines);
-  if (bodyLines.length > maxLines && shown.length > 0) {
-    shown[shown.length - 1] = truncateToWidth(ctx, shown[shown.length - 1] + "…", cardW - imgPad * 2);
+  const bodyWidth = cardW - imgPad * 2;
+  let bodyFontSize = 30;
+  let lineH = 42;
+  let bodyLines: string[] = [];
+  while (bodyFontSize >= 20) {
+    ctx.font = `${bodyFontSize}px 'Inter', sans-serif`;
+    lineH = Math.ceil(bodyFontSize * 1.42);
+    bodyLines = wrapText(ctx, p.portrait, bodyWidth);
+    if (bodyLines.length * lineH <= maxBodyH) break;
+    bodyFontSize -= 1;
   }
-  for (const line of shown) {
+  ctx.font = `${bodyFontSize}px 'Inter', sans-serif`;
+  for (const line of bodyLines) {
     ctx.fillText(line, cardX + imgPad, cy);
     cy += lineH;
   }
