@@ -107,6 +107,66 @@ export type Database = {
         }
         Relationships: []
       }
+      agent_followups: {
+        Row: {
+          agent_id: string
+          confidence: number
+          context: string
+          created_at: string
+          event_at: string | null
+          id: string
+          notify_at: string
+          reason: string
+          sent_at: string | null
+          source_memory_id: string | null
+          status: string
+          topic: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          agent_id: string
+          confidence?: number
+          context: string
+          created_at?: string
+          event_at?: string | null
+          id?: string
+          notify_at: string
+          reason?: string
+          sent_at?: string | null
+          source_memory_id?: string | null
+          status?: string
+          topic: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agent_id?: string
+          confidence?: number
+          context?: string
+          created_at?: string
+          event_at?: string | null
+          id?: string
+          notify_at?: string
+          reason?: string
+          sent_at?: string | null
+          source_memory_id?: string | null
+          status?: string
+          topic?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_followups_source_memory_id_fkey"
+            columns: ["source_memory_id"]
+            isOneToOne: false
+            referencedRelation: "user_memories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_settings: {
         Row: {
           key: string
@@ -633,6 +693,51 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      user_notifications: {
+        Row: {
+          agent_id: string | null
+          body: string
+          created_at: string
+          followup_id: string | null
+          id: string
+          read_at: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          agent_id?: string | null
+          body: string
+          created_at?: string
+          followup_id?: string | null
+          id?: string
+          read_at?: string | null
+          title: string
+          type?: string
+          user_id: string
+        }
+        Update: {
+          agent_id?: string | null
+          body?: string
+          created_at?: string
+          followup_id?: string | null
+          id?: string
+          read_at?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_notifications_followup_id_fkey"
+            columns: ["followup_id"]
+            isOneToOne: false
+            referencedRelation: "agent_followups"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_profile_facts: {
         Row: {

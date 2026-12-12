@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797049608584,
+      "tag": "0000_create_agent_followups_notifications",
+      "breakpoints": true
+    }
+  ]
+}
