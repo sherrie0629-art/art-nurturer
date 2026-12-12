@@ -8,6 +8,13 @@
       "when": 1797049608584,
       "tag": "0000_create_agent_followups_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797049715346,
+      "tag": "0001_restrict_app_settings_read",
+      "breakpoints": true
     }
   ]
 }

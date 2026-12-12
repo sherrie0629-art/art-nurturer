@@ -1,0 +1,1 @@
+drop policy if exists "Anyone can read settings" on public.app_settings;
